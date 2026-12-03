@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organiza+ | Plataforma Inteligente de Rotina e Produtividade</title>
+  <meta name="description"
+    content="Organiza+ — Calendário inteligente, gerenciamento de prioridades, lembretes personalizados e rotina com mascote interativo." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ==================== TELA DE AUTENTICAÇÃO (LOGIN / CRIAR CONTA) ==================== -->
+  <section id="auth-screen" class="auth-screen" aria-label="Acesso ao Organiza+">
+    <div class="auth-left">
+      <div class="auth-left-inner">
+        <div class="brand auth-brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 16l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Organiza<span>+</span></span>
+            <span class="brand-tag">Seu plano. Suas metas. No seu tempo.</span>
+          </div>
+        </div>
+
+        <div class="auth-hero">
+          <h1>Organize sua rotina e nunca mais perca um prazo.</h1>
+          <p>
+            Feito para quem precisa conciliar estudos, trabalho, provas, projetos e compromissos pessoais com clareza e
+            leveza.
+          </p>
+        </div>
+
+        <ul class="auth-features">
+          <li>
+            <span class="auth-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <div>
+              <strong>Calendário inteligente</strong>
+              <span>Detecta dias sobrecarregados, prazos próximos e sugere o melhor equilíbrio para sua semana.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </span>
+            <div>
+              <strong>Prioridades e contas independentes</strong>
+              <span>Cada conta guarda suas próprias tarefas, categorias, preferências e evolução do Dino.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <div>
+              <strong>Acompanhe seu progresso</strong>
+              <span>Gráficos semanais e mensais, lembretes configuráveis e incentivo positivo sem punições.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="auth-mascot-strip">
+          <div id="auth-pet-slot" class="dino-mini-wrap" aria-hidden="true"></div>
+          <p class="auth-quote">“Um passo de cada vez gera grandes conquistas!” — <strong>Seu Dino evolui junto com a
+              sua constância</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <!-- Formulário de Login -->
+      <div id="auth-login-card" class="auth-card">
+        <div class="auth-card-head">
+          <div class="auth-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 16l2 2 4-4"></path>
+            </svg>
+          </div>
+          <h2>Bem-vindo de volta!</h2>
+          <p>Entre na sua conta para acessar seu ambiente pessoal no Organiza+</p>
+        </div>
+
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <div class="form-group">
+            <label for="login-email">E-mail ou nome de usuário</label>
+            <input id="login-email" type="text" required autocomplete="username"
+              placeholder="seuemail@exemplo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Senha</label>
+            <input id="login-password" type="password" required autocomplete="current-password"
+              placeholder="Digite sua senha" />
+          </div>
+
+          <div class="auth-form-row">
+            <label class="checkbox-inline">
+              <input id="login-remember" type="checkbox" checked />
+              <span>Manter conectado</span>
+            </label>
+            <button id="btn-demo-fill" type="button" class="btn-link-subtle">
+              Usar conta demo (Nelson Bacon)
+            </button>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">
+            <span>Entrar no Organiza+</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-proto-note" role="note">
+          <strong>Modo Protótipo Local:</strong> contas e senhas (com hash SHA-256 + salt) ficam salvos apenas neste
+          navegador. Para produção real, é necessário um servidor/backend dedicado.
+        </div>
+
+        <div class="auth-switch">
+          <span>Ainda não tem uma conta?</span>
+          <button id="btn-show-register" type="button" class="btn-link-subtle">Criar conta</button>
+        </div>
+      </div>
+
+      <!-- Formulário de Cadastro -->
+      <div id="auth-register-card" class="auth-card hidden">
+        <div class="auth-card-head">
+          <div class="auth-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+          </div>
+          <h2>Criar nova conta</h2>
+          <p>Seu espaço independente começa limpo, pronto para a sua rotina</p>
+        </div>
+
+        <form id="register-form" class="auth-form" autocomplete="on">
+          <div class="form-group">
+            <label for="reg-name">Nome completo *</label>
+            <input id="reg-name" type="text" required minlength="2" maxlength="60" autocomplete="name"
+              placeholder="Ex.: Maria Clara" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-course">Ocupação / Área (opcional)</label>
+              <input id="reg-course" type="text" maxlength="60"
+                placeholder="Ex.: Escola, Trabalho, Curso..." />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">E-mail *</label>
+              <input id="reg-email" type="email" required autocomplete="email"
+                placeholder="seuemail@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-password">Senha *</label>
+              <input id="reg-password" type="password" minlength="6" required autocomplete="new-password"
+                placeholder="Mín. 6 caracteres" />
+            </div>
+            <div class="form-group">
+              <label for="reg-password-confirm">Confirmar senha *</label>
+              <input id="reg-password-confirm" type="password" minlength="6" required autocomplete="new-password"
+                placeholder="Repita a senha" />
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Criar conta e entrar</button>
+        </form>
+
+        <div class="auth-proto-note" role="note">
+          <strong>Privacidade local:</strong> cada conta criada possui armazenamento separado neste navegador.
+        </div>
+
+        <div class="auth-switch">
+          <span>Já tem uma conta?</span>
+          <button id="btn-show-login" type="button" class="btn-link-subtle">Fazer login</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- MENU LATERAL (SIDEBAR) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <a href="#inicio" class="brand" id="brand-home-link">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 16l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Organiza<span>+</span></span>
+            <span class="brand-tag">Planejador Inteligente</span>
+          </div>
+        </a>
+
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" type="button" aria-label="Fechar menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Seções do sistema">
+        <button class="nav-item active" type="button" data-view="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+          </svg>
+          <span>Início</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Calendário</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Tarefas</span>
+          <span id="nav-badge-pending" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="priorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+          <span>Prioridades</span>
+          <span id="nav-badge-overdue" class="nav-badge badge-danger hidden">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Estatísticas</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="pet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21c4.5 0 7-3.2 7-7.5C19 8.2 15.5 3 12 3S5 8.2 5 13.5C5 17.8 7.5 21 12 21z"></path>
+            <path d="M8.5 11.5l2 1.5 2.5-2 2.5 1.5"></path>
+          </svg>
+          <span>Meu Dino</span>
+          <span id="nav-badge-pet-level" class="nav-badge">Nv. 1</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="gmail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M22 7l-10 6L2 7"></path>
+          </svg>
+          <span>Gmail IA</span>
+          <span id="nav-badge-gmail" class="nav-badge hidden">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <!-- Legenda de Categorias Dinâmicas -->
+      <div class="sidebar-legend">
+        <div class="sidebar-legend-head">
+          <p class="legend-title">Categorias</p>
+          <button class="btn-link-subtle legend-manage-btn" type="button" data-quick-view="settings">+ Gerenciar</button>
+        </div>
+        <ul id="sidebar-category-legend" class="legend-list"></ul>
+      </div>
+
+      <!-- Mini card do mascote -->
+      <button type="button" class="sidebar-mascot-box" data-quick-view="pet" title="Abrir página do Meu Dino">
+        <div id="sidebar-pet-slot" class="sidebar-pet-slot" aria-hidden="true"></div>
+        <div class="sidebar-mascot-text">
+          <strong id="sidebar-pet-name">Dino • Nv. 1</strong>
+          <span id="sidebar-pet-stage">Ovo • 0/30 XP</span>
+        </div>
+      </button>
+
+      <footer class="sidebar-footer">
+        <div class="student-mini-profile">
+          <div id="sidebar-avatar" class="student-avatar" aria-hidden="true">US</div>
+          <div class="student-info">
+            <strong id="sidebar-user-name">Usuário</strong>
+            <span id="sidebar-user-course">Organização Pessoal</span>
+          </div>
+          <button id="btn-logout" class="icon-btn-sm" type="button" title="Sair da conta (Log out)"
+            aria-label="Sair da conta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <p class="project-credit">Organiza+ • Ambiente Individual</p>
+      </footer>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-wrapper">
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-only" type="button" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="topbar-heading">
+            <h1 id="topbar-greeting">Olá!</h1>
+            <p id="topbar-subtitle" class="topbar-date"></p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="topbar-search-input" type="search" placeholder="Buscar tarefas..."
+              aria-label="Buscar tarefas rapidamente" />
+          </div>
+
+          <button id="btn-theme-toggle" class="icon-btn" type="button" title="Alternar tema claro/escuro"
+            aria-label="Alternar tema">
+            <svg id="icon-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-theme-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button id="btn-request-notifications" class="icon-btn" type="button"
+            title="Configurar notificações externas" aria-label="Notificações externas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"></path>
+              <path d="M9.5 21a2.5 2.5 0 0 0 5 0"></path>
+              <line x1="2" y1="2" x2="22" y2="22" id="notif-slash-icon"></line>
+            </svg>
+          </button>
+
+          <div class="reminder-wrapper">
+            <button id="btn-reminders" class="icon-btn reminder-btn" type="button" aria-label="Lembretes de prazo"
+              aria-expanded="false" title="Abrir lembretes e prazos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span id="reminder-count" class="reminder-badge hidden">0</span>
+            </button>
+
+            <div id="reminder-dropdown" class="reminder-dropdown hidden" role="region" aria-label="Lembretes próximos">
+              <div class="reminder-dropdown-header">
+                <strong>Central de Lembretes</strong>
+                <div class="reminder-dropdown-actions">
+                  <button id="btn-config-reminders-bell" class="btn-link-subtle" type="button">Configurar</button>
+                  <button id="btn-go-priorities-bell" class="btn-link-subtle" type="button">Prioridades</button>
+                </div>
+              </div>
+              <div id="reminder-dropdown-list" class="reminder-dropdown-list"></div>
+            </div>
+          </div>
+
+          <button id="btn-topbar-logout" class="icon-btn" type="button" title="Sair da conta (Log out)"
+            aria-label="Sair da conta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+
+          <button id="btn-new-task-top" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Nova Tarefa</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- ==================== 1. INÍCIO (PAINEL DE ROTINA + CALENDÁRIO + DINO) ==================== -->
+        <section id="view-home" class="view-section active" aria-label="Início">
+          <!-- Resumo rápido da rotina do usuário -->
+          <div class="home-kpi-strip" aria-label="Resumo rápido da rotina">
+            <button type="button" class="home-kpi-card" data-home-filter="pending">
+              <span class="home-kpi-label">Pendentes</span>
+              <strong id="home-kpi-pending" class="home-kpi-value">0</strong>
+              <span id="home-kpi-pending-time" class="home-kpi-sub">0 min estimados</span>
+            </button>
+            <button type="button" class="home-kpi-card" data-home-filter="completed">
+              <span class="home-kpi-label">Concluídas</span>
+              <strong id="home-kpi-completed" class="home-kpi-value text-success">0</strong>
+              <span class="home-kpi-sub">Atividades entregues</span>
+            </button>
+            <button type="button" class="home-kpi-card" data-home-filter="overdue">
+              <span class="home-kpi-label">Em Atraso</span>
+              <strong id="home-kpi-overdue" class="home-kpi-value text-danger">0</strong>
+              <span class="home-kpi-sub">Para reorganizar</span>
+            </button>
+            <button type="button" class="home-kpi-card" data-home-filter="exams">
+              <span class="home-kpi-label">Provas e Trabalhos</span>
+              <strong id="home-kpi-exams" class="home-kpi-value text-primary">0</strong>
+              <span class="home-kpi-sub">Próximos compromissos</span>
+            </button>
+          </div>
+
+          <!-- Card de Lembrete e Evolução do Mascote -->
+          <article id="mascot-reminder-card" class="mascot-card">
+            <div class="mascot-card-left">
+              <div class="mascot-card-meta">
+                <span class="mascot-bell-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong id="home-pet-title">Companheiro Dino • Nível 1</strong>
+                  <span id="home-pet-species-phase">Rex Azul • Fase: Ovo</span>
+                </div>
+                <span id="home-pet-streak-badge" class="badge badge-type">🔥 0 dia(s) seguido(s)</span>
+              </div>
+
+              <h2 id="mascot-headline">Pronto para organizar seu dia!</h2>
+              <p id="mascot-body">
+                Conclua tarefas para ganhar XP, evoluir seu Dino sem punições e manter sua rotina equilibrada.
+              </p>
+
+              <!-- Barra de XP do Pet no Início -->
+              <div class="pet-xp-inline">
+                <div class="pet-xp-inline-head">
+                  <span id="home-pet-xp-label">0 / 30 XP para o Nível 2</span>
+                  <span id="home-pet-next-stage">Próxima fase: Filhote (Nv. 3)</span>
+                </div>
+                <div class="pet-xp-track">
+                  <div id="home-pet-xp-fill" class="pet-xp-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="mascot-footer-note">
+                <span class="mascot-star" aria-hidden="true">★</span>
+                <div>
+                  <strong>Cada entrega no seu ritmo fortalece seu Dino.</strong>
+                  <span id="mascot-subnote">Comece pelo que importa mais hoje!</span>
+                </div>
+                <div class="mascot-footer-btns">
+                  <button class="btn btn-secondary btn-sm" type="button" data-quick-view="pet">
+                    Meu Dino
+                  </button>
+                  <button class="btn btn-primary btn-sm" type="button" data-quick-view="priorities">
+                    Ver Prioridades
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mascot-illustration">
+              <button id="btn-dismiss-mascot" class="mascot-close" type="button" title="Ocultar card por agora"
+                aria-label="Ocultar card do Dino">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+
+              <div class="pet-habitat-badge" id="home-pet-habitat" role="button" tabindex="0"
+                title="Clique ou pressione Enter para ouvir o rugido do Dino">
+                <span id="home-pet-level-pill" class="pet-stage-pill">Nv. 1 • Ovo</span>
+                <div id="home-pet-slot" class="home-pet-slot pet-interactive-wrap" aria-hidden="true"></div>
+              </div>
+              <div class="pet-interaction-bar">
+                <button id="btn-home-roar" type="button" class="pet-interact-btn roar-btn"
+                  title="Fazer o Dino Rugir!">
+                  🔊 Rugir!
+                </button>
+                <button id="btn-home-pet" type="button" class="pet-interact-btn" title="Fazer carinho no Dino">
+                  👋 Carinho
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Workspace do Início -->
+          <div class="home-workspace">
+            <!-- Coluna esquerda: Calendário + Carga da Semana -->
+            <section class="card home-calendar-card">
+              <div class="calendar-toolbar">
+                <div class="calendar-nav-group">
+                  <h2 class="section-title-inline">Calendário</h2>
+                  <button class="icon-btn" type="button" data-cal-nav="prev" aria-label="Período anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button class="icon-btn" type="button" data-cal-nav="next" aria-label="Próximo período">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-cal-nav="today">Hoje</button>
+                  <span class="calendar-period-title" id="home-cal-title"></span>
+                </div>
+
+                <div class="segmented-control" role="tablist" aria-label="Modo de visualização">
+                  <button class="seg-btn active" type="button" data-cal-mode="month">Mês</button>
+                  <button class="seg-btn" type="button" data-cal-mode="week">Semana</button>
+                  <button class="seg-btn" type="button" data-cal-mode="day">Dia</button>
+                </div>
+              </div>
+
+              <!-- Faixa de distribuição semanal inteligente -->
+              <div id="home-week-load-strip" class="week-load-strip" aria-label="Distribuição de carga dos próximos 7 dias"></div>
+
+              <div id="home-calendar-container" class="calendar-container"></div>
+            </section>
+
+            <!-- Coluna direita: O que fazer primeiro, Tarefas de hoje, Prioridades, Progresso -->
+            <div class="home-side-column">
+              <!-- Card 0: Foco Inteligente -->
+              <section class="card focus-next-card">
+                <div class="card-header">
+                  <div>
+                    <h3>O que fazer primeiro</h3>
+                    <p class="card-subtitle">Recomendação baseada em prazo, prioridade e tempo</p>
+                  </div>
+                  <button class="btn-link-subtle" type="button" data-quick-view="calendar">Analisar</button>
+                </div>
+                <div id="home-focus-next" class="focus-next-box"></div>
+              </section>
+
+              <!-- Card 1: Tarefas de hoje -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Tarefas de hoje</h3>
+                    <p id="today-tasks-date" class="card-subtitle"></p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button" data-quick-add-today>+ Hoje</button>
+                </div>
+                <div id="home-today-tasks" class="side-task-list"></div>
+              </section>
+
+              <!-- Card 2: Prioridades e Próximos Compromissos -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Prioridades e Prazos</h3>
+                    <p class="card-subtitle">Ordenadas por urgência e proximidade</p>
+                  </div>
+                  <button class="btn-link-subtle" type="button" data-quick-view="priorities">Gerenciar</button>
+                </div>
+                <div id="home-priorities-list" class="side-priority-list"></div>
+              </section>
+
+              <!-- Card 3: Progresso geral -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Progresso geral</h3>
+                    <p id="home-progress-caption" class="card-subtitle">0 de 0 tarefas concluídas</p>
+                  </div>
+                  <strong id="home-progress-percent" class="progress-percent-badge">0%</strong>
+                </div>
+                <div class="linear-progress-track">
+                  <div id="home-progress-fill" class="linear-progress-fill" style="width: 0%"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. CALENDÁRIO INTELIGENTE COMPLETO ==================== -->
+        <section id="view-calendar" class="view-section" aria-label="Calendário Completo">
+          <!-- Painel de Análise Inteligente do Calendário -->
+          <section class="card calendar-smart-panel" aria-label="Assistente inteligente do calendário">
+            <div class="card-header">
+              <div>
+                <h2>Assistente Inteligente da Semana</h2>
+                <p class="card-subtitle">Análise de prazos, dias sobrecarregados e sugestões de equilíbrio (nenhuma
+                  alteração é feita sem sua confirmação)</p>
+              </div>
+              <div id="calendar-smart-badges" class="smart-badges-row"></div>
+            </div>
+
+            <div id="full-week-load-strip" class="week-load-strip"></div>
+            <div id="calendar-suggestions-list" class="calendar-suggestions-grid"></div>
+          </section>
+
+          <div class="card">
+            <div class="calendar-toolbar">
+              <div class="calendar-nav-group">
+                <button class="icon-btn" type="button" data-cal-nav="prev" aria-label="Período anterior">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button class="btn btn-secondary btn-sm" type="button" data-cal-nav="today">Hoje</button>
+                <button class="icon-btn" type="button" data-cal-nav="next" aria-label="Próximo período">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+                <h2 id="full-cal-title" class="calendar-period-title"></h2>
+              </div>
+
+              <div class="calendar-controls-right">
+                <div class="segmented-control" role="tablist" aria-label="Modo de visualização">
+                  <button class="seg-btn active" type="button" data-cal-mode="month">Mês</button>
+                  <button class="seg-btn" type="button" data-cal-mode="week">Semana</button>
+                  <button class="seg-btn" type="button" data-cal-mode="day">Dia</button>
+                </div>
+
+                <select id="cal-category-filter" class="select-input" aria-label="Filtrar por categoria">
+                  <option value="all">Todas as categorias</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calendar-legend-bar">
+              <span>Clique em um dia para criar tarefa, no evento para editar, ou em <strong>+N mais</strong> para ver o
+                dia completo.</span>
+              <div class="cal-type-legend">
+                <span>📝 Prova</span>
+                <span>📁 Trabalho</span>
+                <span>🎯 Projeto</span>
+                <span>📖 Estudo</span>
+                <span>⚡ Dia cheio</span>
+              </div>
+            </div>
+
+            <div id="full-calendar-container" class="calendar-container"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. PAINEL DE TAREFAS ==================== -->
+        <section id="view-tasks" class="view-section" aria-label="Minhas Tarefas">
+          <div class="card">
+            <div class="tasks-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="task-search" type="search" placeholder="Buscar por nome, descrição ou tipo..."
+                  aria-label="Buscar tarefas" />
+              </div>
+
+              <div class="filter-group">
+                <select id="filter-status" class="select-input" aria-label="Filtrar por situação">
+                  <option value="all">Todas as situações</option>
+                  <option value="pending">Pendentes</option>
+                  <option value="due-soon">Prazos próximos (72h)</option>
+                  <option value="overdue">Atrasadas</option>
+                  <option value="completed">Concluídas</option>
+                </select>
+
+                <select id="filter-category" class="select-input" aria-label="Filtrar por categoria">
+                  <option value="all">Todas as categorias</option>
+                </select>
+
+                <select id="filter-priority" class="select-input" aria-label="Filtrar por prioridade">
+                  <option value="all">Todas prioridades</option>
+                  <option value="alta">Alta prioridade</option>
+                  <option value="media">Média prioridade</option>
+                  <option value="baixa">Baixa prioridade</option>
+                </select>
+
+                <select id="filter-type" class="select-input" aria-label="Filtrar por tipo">
+                  <option value="all">Todos os tipos</option>
+                  <option value="Tarefa">Tarefa</option>
+                  <option value="Trabalho">Trabalho</option>
+                  <option value="Prova">Prova</option>
+                  <option value="Projeto">Projeto</option>
+                  <option value="Estudo">Sessão de Estudo</option>
+                  <option value="Compromisso">Compromisso</option>
+                  <option value="Reunião">Reunião</option>
+                  <option value="Evento">Evento</option>
+                  <option value="Comunicado">Comunicado</option>
+                </select>
+
+                <select id="sort-tasks" class="select-input" aria-label="Ordenar tarefas">
+                  <option value="urgency-desc">Mais urgente primeiro</option>
+                  <option value="date-asc">Prazo mais próximo</option>
+                  <option value="priority-desc">Maior prioridade</option>
+                  <option value="date-desc">Prazo mais distante</option>
+                  <option value="duration-asc">Menor duração</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="tasks-status-pills" class="status-pills"></div>
+            <div id="tasks-list-container" class="tasks-list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. PRIORIDADES E CADASTRO RÁPIDO ==================== -->
+        <section id="view-priorities" class="view-section" aria-label="Prioridades e Cadastro de Eventos">
+          <div class="priorities-layout">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Cadastrar Evento de Prioridade</h2>
+                  <p class="card-subtitle">Defina início, prazo de entrega, tempo estimado e nível de prioridade.</p>
+                </div>
+              </div>
+
+              <form id="priority-event-form" class="modal-form inline-form">
+                <div class="form-group">
+                  <label for="pe-title">Título da atividade *</label>
+                  <input id="pe-title" type="text" required maxlength="90"
+                    placeholder="Ex.: Entrega de Relatório, Prova de Matemática..." />
+                </div>
+
+                <div class="form-group">
+                  <label for="pe-desc">Descrição (opcional)</label>
+                  <textarea id="pe-desc" rows="3" maxlength="300"
+                    placeholder="Adicione tópicos, links, materiais ou observações importantes..."></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pe-start-date">Data de início</label>
+                    <input id="pe-start-date" type="date" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pe-date">Prazo de entrega *</label>
+                    <input id="pe-date" type="date" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pe-time">Horário limite *</label>
+                    <input id="pe-time" type="time" required value="19:00" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pe-duration">Tempo estimado (min)</label>
+                    <input id="pe-duration" type="number" min="10" max="480" step="5" value="60" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Prioridade *</label>
+                  <div class="priority-selector" role="radiogroup" aria-label="Escolha a prioridade">
+                    <button type="button" class="prio-option prio-alta active" data-pe-prio="alta">
+                      <span class="prio-dot"></span> Alta
+                    </button>
+                    <button type="button" class="prio-option prio-media" data-pe-prio="media">
+                      <span class="prio-dot"></span> Média
+                    </button>
+                    <button type="button" class="prio-option prio-baixa" data-pe-prio="baixa">
+                      <span class="prio-dot"></span> Baixa
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pe-category">Categoria *</label>
+                    <select id="pe-category" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pe-type">Tipo de atividade</label>
+                    <select id="pe-type">
+                      <option value="Prova">Prova</option>
+                      <option value="Trabalho">Trabalho</option>
+                      <option value="Projeto">Projeto</option>
+                      <option value="Estudo">Estudo</option>
+                      <option value="Compromisso">Compromisso</option>
+                      <option value="Reunião">Reunião</option>
+                      <option value="Evento">Evento</option>
+                      <option value="Comunicado">Comunicado</option>
+                      <option value="Tarefa">Tarefa</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pe-reminder">Lembrete visual na descrição (opcional)</label>
+                  <select id="pe-reminder">
+                    <option value="Seguir preferência da conta">Seguir preferência da conta</option>
+                    <option value="15 min antes">15 minutos antes</option>
+                    <option value="30 min antes">30 minutos antes</option>
+                    <option value="1 hora antes">1 hora antes</option>
+                    <option value="1 dia antes">1 dia antes</option>
+                  </select>
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit">
+                  Salvar Evento no Calendário
+                </button>
+              </form>
+            </section>
+
+            <!-- Coluna direita: Prévia ao vivo, Atenção Imediata e Dicas -->
+            <div class="priorities-side">
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Prévia do evento</h3>
+                    <p class="card-subtitle">Veja como a atividade aparecerá na sua lista</p>
+                  </div>
+                </div>
+                <div id="pe-live-preview" class="preview-event-box"></div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Atenção Imediata</h3>
+                    <p class="card-subtitle">Atividades atrasadas e prazos dos próximos 3 dias</p>
+                  </div>
+                </div>
+                <div id="priorities-urgent-list" class="smart-list"></div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Dicas de priorização</h3>
+                  </div>
+                </div>
+                <ul class="quick-tips-list">
+                  <li>Use prioridade <strong>Alta</strong> para provas, entregas críticas e compromissos inadiáveis.</li>
+                  <li>Informe o <strong>tempo estimado</strong> para receber sugestões realistas no calendário.</li>
+                  <li>Defina uma <strong>data de início</strong> antes do prazo para dividir tarefas grandes sem correria.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. ESTATÍSTICAS & ORGANIZAÇÃO INTELIGENTE ==================== -->
+        <section id="view-stats" class="view-section" aria-label="Estatísticas e Rotina Inteligente">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Pendentes</span>
+                <strong id="kpi-pending" class="kpi-value">0</strong>
+                <span id="kpi-pending-hours" class="kpi-sub">0h planejadas</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Concluídas</span>
+                <strong id="kpi-completed" class="kpi-value">0</strong>
+                <span id="kpi-completed-hours" class="kpi-sub">0h realizadas</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-red" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                  </path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Em Atraso</span>
+                <strong id="kpi-overdue" class="kpi-value">0</strong>
+                <span id="kpi-overdue-sub" class="kpi-sub">Precisam de atenção</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Produtividade</span>
+                <strong id="kpi-productivity" class="kpi-value">0%</strong>
+                <span class="kpi-sub">Taxa geral de conclusão</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Gráficos de Produtividade Semanal e Mensal -->
+          <div class="charts-grid">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Produtividade Semanal</h3>
+                  <p class="card-subtitle">Atividades concluídas nos últimos 7 dias</p>
+                </div>
+                <span id="weekly-chart-total" class="badge badge-type">0 concluídas</span>
+              </div>
+              <div id="weekly-chart" class="bar-chart" role="img" aria-label="Gráfico de produtividade semanal"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Evolução Mensal</h3>
+                  <p class="card-subtitle">Atividades concluídas por semana (últimas 4 semanas)</p>
+                </div>
+                <span id="monthly-chart-total" class="badge badge-type">0 no mês</span>
+              </div>
+              <div id="monthly-chart" class="bar-chart" role="img" aria-label="Gráfico de evolução mensal"></div>
+            </section>
+          </div>
+
+          <div class="smart-layout">
+            <div class="smart-column">
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Equilíbrio por Categoria</h3>
+                    <p class="card-subtitle">Percentual de conclusão nas suas categorias</p>
+                  </div>
+                </div>
+                <div class="productivity-summary">
+                  <div class="progress-ring-box">
+                    <div id="productivity-ring" class="progress-ring" role="img" aria-label="Progresso de conclusão">
+                      <div class="progress-ring-inner">
+                        <strong id="ring-percent">0%</strong>
+                        <span>concluído</span>
+                      </div>
+                    </div>
+                    <p id="productivity-message" class="productivity-tip"></p>
+                  </div>
+                  <div id="category-breakdown" class="category-breakdown"></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Minha Rotina Personalizada</h3>
+                    <p class="card-subtitle">Horários disponíveis para encaixar suas atividades</p>
+                  </div>
+                  <button id="btn-add-routine" class="btn btn-secondary btn-sm" type="button">+ Novo Bloco</button>
+                </div>
+                <div id="routine-blocks-list" class="routine-list"></div>
+              </section>
+            </div>
+
+            <div class="smart-column">
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Sugestões de Organização</h3>
+                    <p class="card-subtitle">Recomendações práticas calculadas com base nos seus prazos e rotina</p>
+                  </div>
+                </div>
+                <div id="smart-suggestions-list" class="suggestions-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. MEU DINO (EVOLUÇÃO, ESPÉCIES & ACESSÓRIOS) ==================== -->
+        <section id="view-pet" class="view-section" aria-label="Meu Dino e Evolução">
+          <div class="pet-layout">
+            <div class="pet-main-col">
+              <section class="card pet-hero-card">
+                <div class="pet-hero-top">
+                  <div class="pet-stage-visual">
+                    <span id="pet-view-stage-pill" class="pet-stage-pill">Fase 1 de 4 • Ovo</span>
+                    <div id="pet-stage-slot" class="pet-stage-slot pet-interactive-wrap" role="button" tabindex="0"
+                      title="Clique ou pressione Enter para ouvir o rugido do Dino"></div>
+                    <div class="pet-interaction-bar">
+                      <button id="btn-pet-roar" type="button" class="pet-interact-btn roar-btn">
+                        🔊 Rugir!
+                      </button>
+                      <button id="btn-pet-pet" type="button" class="pet-interact-btn">
+                        👋 Carinho
+                      </button>
+                      <button id="btn-pet-feed" type="button" class="pet-interact-btn">
+                        🍖 Alimentar
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="pet-hero-info">
+                    <div class="pet-name-row">
+                      <h2 id="pet-display-name">Rexinho</h2>
+                      <button id="btn-rename-pet" class="icon-btn-sm" type="button" title="Renomear Dino"
+                        aria-label="Renomear Dino">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                    <p id="pet-species-desc" class="card-subtitle"></p>
+
+                    <div class="pet-level-summary">
+                      <span class="badge badge-primary" id="pet-level-badge">Nível 1</span>
+                      <span class="badge badge-type" id="pet-phase-badge">Estágio: Ovo</span>
+                      <span class="badge badge-pessoal" id="pet-mood-badge">Humor: Animado</span>
+                      <span class="badge badge-type" id="pet-streak-badge">🔥 0 dia(s)</span>
+                    </div>
+
+                    <div class="pet-xp-box">
+                      <div class="pet-xp-inline-head">
+                        <strong id="pet-xp-numbers">0 / 30 XP</strong>
+                        <span id="pet-xp-next-text">Faltam 30 XP para o Nível 2</span>
+                      </div>
+                      <div class="pet-xp-track pet-xp-track-lg">
+                        <div id="pet-xp-fill" class="pet-xp-fill" style="width: 0%"></div>
+                      </div>
+                    </div>
+
+                    <div class="pet-bonus-bar">
+                      <div class="pet-bonus-info">
+                        <strong>Bônus Diário de Consistência</strong>
+                        <span id="pet-bonus-status">Conclua uma tarefa hoje para ganhar +25 XP de incentivo.</span>
+                      </div>
+                      <button id="btn-claim-daily-bonus" class="btn btn-primary btn-sm" type="button">
+                        Resgatar +25 XP
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Personalização e Acessórios do Dino -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Guarda-roupa &amp; Acessórios</h3>
+                    <p class="card-subtitle">Personalize seu companheiro com acessórios desbloqueáveis por nível</p>
+                  </div>
+                </div>
+                <div id="pet-accessories-grid" class="accessories-grid"></div>
+              </section>
+
+              <!-- Linha do Tempo de Evolução -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Fases de Evolução</h3>
+                    <p class="card-subtitle">Seu dinossauro cresce positivamente conforme você avança nas atividades</p>
+                  </div>
+                </div>
+                <div id="pet-stages-timeline" class="pet-stages-grid"></div>
+              </section>
+            </div>
+
+            <!-- Coluna direita: Espécies de Dinossauros + Regras de XP -->
+            <div class="pet-side-col">
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Espécies de Dinossauros</h3>
+                    <p class="card-subtitle">Atinja a fase Adulto (Nv. 7) para liberar novas espécies</p>
+                  </div>
+                </div>
+                <div id="pet-species-grid" class="pet-species-list"></div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Como seu Dino evolui (100% positivo)</h3>
+                  </div>
+                </div>
+                <ul class="pet-xp-rules">
+                  <li><span>Concluir tarefa no prazo</span><strong>+30 XP</strong></li>
+                  <li><span>Bônus de prioridade (Alta / Média / Baixa)</span><strong>+15 / +10 / +5 XP</strong></li>
+                  <li><span>Concluir tarefa atrasada (sem punição!)</span><strong>+20 XP</strong></li>
+                  <li><span>Cadastrar tarefa planejada</span><strong>+5 XP</strong></li>
+                  <li><span>Bônus diário de consistência</span><strong>+25 XP</strong></li>
+                  <li><span>Sequência ativa (3+ dias seguidos)</span><strong>+15 XP extra</strong></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. GMAIL IA & SINCRONIZAÇÃO INTELIGENTE ==================== -->
+        <section id="view-gmail" class="view-section" aria-label="Integração com Gmail">
+          <!-- Cabeçalho de Status da Conexão -->
+          <section class="card gmail-hero-card">
+            <div class="gmail-hero-top">
+              <div class="gmail-hero-identity">
+                <div class="gmail-brand-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                    <path d="M22 7l-10 6L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="gmail-title-row">
+                    <h2>Assistente Gmail + Organiza+</h2>
+                    <span id="gmail-status-badge" class="badge badge-type">Desconectado</span>
+                  </div>
+                  <p id="gmail-account-subtitle" class="card-subtitle">
+                    Conecte sua conta Google via OAuth 2.0 oficial para transformar e-mails em tarefas e compromissos no calendário.
+                  </p>
+                  <div id="gmail-meta-pills" class="gmail-meta-pills"></div>
+                </div>
+              </div>
+
+              <div class="gmail-hero-actions">
+                <button id="btn-gmail-connect" class="btn btn-primary" type="button">
+                  Conectar Gmail
+                </button>
+                <button id="btn-gmail-sync" class="btn btn-secondary hidden" type="button">
+                  Sincronizar agora
+                </button>
+                <button id="btn-gmail-open-config" class="btn btn-ghost" type="button">
+                  Configurar API / OAuth
+                </button>
+                <button id="btn-gmail-disconnect" class="btn btn-danger-ghost hidden" type="button">
+                  Desconectar e Revogar
+                </button>
+              </div>
+            </div>
+
+            <div id="gmail-error-banner" class="gmail-alert-banner hidden" role="alert"></div>
+          </section>
+
+          <!-- KPIs da Integração -->
+          <div class="home-kpi-strip gmail-kpi-strip" aria-label="Métricas da integração com Gmail">
+            <div class="home-kpi-card gmail-kpi-static">
+              <span class="home-kpi-label">E-mails analisados</span>
+              <strong id="gmail-kpi-analyzed" class="home-kpi-value">0</strong>
+              <span id="gmail-kpi-last-sync" class="home-kpi-sub">Nenhuma sincronização ainda</span>
+            </div>
+            <div class="home-kpi-card gmail-kpi-static">
+              <span class="home-kpi-label">Atividades identificadas</span>
+              <strong id="gmail-kpi-identified" class="home-kpi-value text-primary">0</strong>
+              <span class="home-kpi-sub">Extraídas com contexto de IA</span>
+            </div>
+            <div class="home-kpi-card gmail-kpi-static">
+              <span class="home-kpi-label">Aguardando confirmação</span>
+              <strong id="gmail-kpi-pending" class="home-kpi-value text-warning">0</strong>
+              <span class="home-kpi-sub">Prontas para revisar</span>
+            </div>
+            <div class="home-kpi-card gmail-kpi-static">
+              <span class="home-kpi-label">No calendário</span>
+              <strong id="gmail-kpi-imported" class="home-kpi-value text-success">0</strong>
+              <span class="home-kpi-sub">Tarefas originadas do Gmail</span>
+            </div>
+          </div>
+
+          <!-- Workspace Principal do Gmail -->
+          <div class="gmail-workspace-grid">
+            <div class="gmail-main-col">
+              <!-- Fila de Sugestões da IA -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Sugestões identificadas pela IA</h3>
+                    <p class="card-subtitle">Revise os dados extraídos, ajuste categoria ou prioridade e confirme para adicionar ao seu calendário.</p>
+                  </div>
+                  <div class="gmail-section-actions">
+                    <button id="btn-gmail-confirm-all" class="btn btn-primary btn-sm hidden" type="button">
+                      Confirmar completas
+                    </button>
+                  </div>
+                </div>
+                <div id="gmail-suggestions-list" class="gmail-suggestions-list"></div>
+              </section>
+
+              <!-- Atividades já importadas -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Atividades importadas no calendário</h3>
+                    <p class="card-subtitle">Compromissos e entregas vinculados ao Gmail desta conta (editáveis a qualquer momento)</p>
+                  </div>
+                  <button class="btn-link-subtle" type="button" data-quick-view="calendar">Abrir Calendário</button>
+                </div>
+                <div id="gmail-imported-list" class="tasks-list"></div>
+              </section>
+            </div>
+
+            <div class="gmail-side-col">
+              <!-- Configurações de Monitoramento & Cadastro Automático -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Monitoramento e Automação</h3>
+                    <p class="card-subtitle">Controle como o Organiza+ sincroniza e cadastra seus e-mails</p>
+                  </div>
+                </div>
+
+                <div class="notif-prefs-box">
+                  <div class="form-group">
+                    <label for="gmail-poll-interval">Frequência de monitoramento automático</label>
+                    <select id="gmail-poll-interval">
+                      <option value="0">Manual (apenas ao clicar em Sincronizar)</option>
+                      <option value="2">A cada 2 minutos</option>
+                      <option value="5">A cada 5 minutos</option>
+                      <option value="15">A cada 15 minutos</option>
+                    </select>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <strong>Cadastro automático opcional</strong>
+                      <span>Adiciona automaticamente sugestões completas dos tipos escolhidos abaixo.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input id="gmail-auto-import-enabled" type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <div id="gmail-auto-types-box" class="checkbox-stack">
+                    <span class="gmail-micro-label">Tipos liberados para cadastro automático:</span>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Prova" /><span>Provas e avaliações</span></label>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Trabalho" /><span>Trabalhos e prazos</span></label>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Reunião" /><span>Reuniões</span></label>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Compromisso" /><span>Compromissos pessoais</span></label>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Evento" /><span>Eventos</span></label>
+                    <label class="checkbox-inline"><input type="checkbox" class="gmail-auto-type-cb" value="Tarefa" /><span>Atividades profissionais / Tarefas</span></label>
+                  </div>
+
+                  <p class="card-subtitle">
+                    <strong>Proteção contra erros:</strong> e-mails com datas ambíguas, informações incompletas, possíveis duplicatas ou alterações/cancelamentos <strong>sempre</strong> exigirão sua confirmação.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Testador de Interpretação da IA -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Testar Interpretação da IA</h3>
+                    <p class="card-subtitle">Analise o texto de um e-mail para testar extração, múltiplas datas e prioridades antes ou depois de conectar o Google</p>
+                  </div>
+                </div>
+
+                <form id="gmail-test-ai-form" class="modal-form inline-form">
+                  <div class="form-group">
+                    <label for="gmail-test-subject">Assunto do e-mail</label>
+                    <input id="gmail-test-subject" type="text" placeholder="Ex.: Orientações do Trabalho de Programação" />
+                  </div>
+                  <div class="form-group">
+                    <label for="gmail-test-body">Conteúdo do e-mail</label>
+                    <textarea id="gmail-test-body" rows="4"
+                      placeholder="Cole o texto de um e-mail com prazos, provas, reuniões ou cancelamentos..."></textarea>
+                  </div>
+                  <div class="gmail-test-btns">
+                    <button class="btn btn-primary btn-sm" type="submit">Analisar com IA</button>
+                    <button id="btn-gmail-fill-example" class="btn btn-secondary btn-sm" type="button">Exemplo do Professor</button>
+                    <button id="btn-gmail-fill-update-example" class="btn btn-ghost btn-sm" type="button">Exemplo Alteração</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Privacidade e Segurança -->
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Privacidade e Segurança</h3>
+                    <p class="card-subtitle">Transparência sobre o acesso à sua conta Google</p>
+                  </div>
+                </div>
+                <ul class="quick-tips-list">
+                  <li>Autenticação oficial Google OAuth 2.0 — <strong>nunca</strong> solicitamos ou salvamos sua senha.</li>
+                  <li>Permissão mínima (<code>gmail.readonly</code>): apenas leitura para identificar compromissos.</li>
+                  <li>Conexão individual por usuário do Organiza+; outras contas nunca acessam seus e-mails.</li>
+                  <li>Corpos completos de e-mail não são armazenados permanentemente após a extração.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. CONFIGURAÇÕES ==================== -->
+        <section id="view-settings" class="view-section" aria-label="Configurações">
+          <div class="settings-grid">
+            <!-- Perfil da Conta -->
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Perfil da Conta</h3>
+                  <p class="card-subtitle">Dados exclusivos da conta conectada no momento</p>
+                </div>
+              </div>
+
+              <form id="settings-profile-form" class="modal-form inline-form">
+                <div class="form-group">
+                  <label for="set-name">Nome *</label>
+                  <input id="set-name" type="text" required minlength="2" maxlength="60" />
+                </div>
+                <div class="form-group">
+                  <label for="set-course">Ocupação / Curso / Trabalho</label>
+                  <input id="set-course" type="text" maxlength="60" placeholder="Ex.: Estudante, Designer, Analista..." />
+                </div>
+                <div class="form-group">
+                  <label for="set-email">E-mail *</label>
+                  <input id="set-email" type="email" required />
+                </div>
+                <button class="btn btn-primary" type="submit">Salvar Alterações</button>
+              </form>
+
+              <div class="settings-gmail-box">
+                <div class="setting-row">
+                  <div>
+                    <strong>Integração com Gmail (OAuth 2.0)</strong>
+                    <span id="settings-gmail-status-text">Nenhuma conta Gmail vinculada a este perfil.</span>
+                  </div>
+                  <div class="notif-btn-group">
+                    <button id="btn-settings-connect-gmail" class="btn btn-primary btn-sm" type="button">
+                      Conectar Gmail
+                    </button>
+                    <button class="btn btn-secondary btn-sm" type="button" data-quick-view="gmail">
+                      Painel Gmail IA
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Preferências de Notificações e Lembretes -->
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Notificações e Lembretes</h3>
+                  <p class="card-subtitle">Personalize a antecedência e os alertas desta conta</p>
+                </div>
+              </div>
+
+              <div class="notif-prefs-box">
+                <div class="setting-row">
+                  <div>
+                    <strong>Lembretes automáticos</strong>
+                    <span>Alertas inteligentes no app e no navegador quando prazos se aproximam.</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input id="set-notif-enabled" type="checkbox" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label for="set-notif-lead">Antecedência dos avisos</label>
+                  <select id="set-notif-lead">
+                    <option value="15">15 minutos antes</option>
+                    <option value="30">30 minutos antes</option>
+                    <option value="60">1 hora antes</option>
+                    <option value="180">3 horas antes</option>
+                    <option value="1440">1 dia antes</option>
+                    <option value="2880">2 dias antes</option>
+                  </select>
+                </div>
+
+                <div class="checkbox-stack">
+                  <label class="checkbox-inline">
+                    <input id="set-notif-upcoming" type="checkbox" checked />
+                    <span>Avisar sobre tarefas próximas do vencimento</span>
+                  </label>
+                  <label class="checkbox-inline">
+                    <input id="set-notif-exams" type="checkbox" checked />
+                    <span>Destacar Provas, Trabalhos e Projetos próximos</span>
+                  </label>
+                  <label class="checkbox-inline">
+                    <input id="set-notif-overdue" type="checkbox" checked />
+                    <span>Lembrar sobre atividades em atraso</span>
+                  </label>
+                </div>
+
+                <div class="notif-browser-bar">
+                  <div>
+                    <strong>Notificações do navegador</strong>
+                    <span id="notif-permission-status">Verificando permissão...</span>
+                  </div>
+                  <div class="notif-btn-group">
+                    <button id="btn-enable-browser-notif" class="btn btn-secondary btn-sm" type="button">
+                      Autorizar navegador
+                    </button>
+                    <button id="btn-test-notif" class="btn btn-ghost btn-sm" type="button">
+                      Testar agora
+                    </button>
+                  </div>
+                </div>
+                <p class="card-subtitle">
+                  Obs.: Sem servidor push dedicado, notificações nativas funcionam enquanto o Organiza+ estiver aberto em
+                  uma aba.
+                </p>
+              </div>
+            </section>
+
+            <!-- Gerenciador de Categorias Personalizadas -->
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Minhas Categorias</h3>
+                  <p class="card-subtitle">Crie categorias próprias com cores exclusivas para esta conta</p>
+                </div>
+              </div>
+
+              <div class="modal-form inline-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="new-cat-name">Nome da categoria</label>
+                    <input id="new-cat-name" type="text" maxlength="28"
+                      placeholder="Ex.: Escola, Trabalho, Idiomas..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="new-cat-color">Cor de identificação</label>
+                    <select id="new-cat-color">
+                      <option value="blue">Azul</option>
+                      <option value="indigo">Índigo</option>
+                      <option value="violet">Roxo</option>
+                      <option value="teal">Verde-água</option>
+                      <option value="emerald">Verde</option>
+                      <option value="red">Vermelho</option>
+                      <option value="amber">Laranja</option>
+                      <option value="pink">Rosa</option>
+                      <option value="slate">Cinza</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="btn-add-category" class="btn btn-secondary btn-sm" type="button"
+                  style="align-self: flex-start;">
+                  + Adicionar Categoria
+                </button>
+
+                <div id="settings-categories-list" class="category-manager-grid"></div>
+              </div>
+            </section>
+
+            <!-- Aparência e Dados da Conta -->
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Aparência e Dados desta Conta</h3>
+                  <p class="card-subtitle">Preferências isoladas — não afetam outras contas cadastradas</p>
+                </div>
+              </div>
+
+              <div class="settings-actions-stack">
+                <div class="setting-row">
+                  <div>
+                    <strong>Modo de cor</strong>
+                    <span>Alterne entre o tema claro suave e o azul noturno.</span>
+                  </div>
+                  <button id="btn-theme-toggle-settings" class="btn btn-secondary btn-sm" type="button">
+                    Alternar tema
+                  </button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong>Card do Dino na tela inicial</strong>
+                    <span>Exibir o painel interativo do mascote na página Início.</span>
+                  </div>
+                  <button id="btn-show-mascot-again" class="btn btn-secondary btn-sm" type="button">
+                    Mostrar card do Dino
+                  </button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong>Carregar exemplos nesta conta</strong>
+                    <span>Adiciona atividades e blocos de rotina de exemplo apenas para este usuário.</span>
+                  </div>
+                  <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button">
+                    Carregar exemplo
+                  </button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong>Zerar dados desta conta</strong>
+                    <span>Apaga tarefas, rotina e progresso do Dino somente do usuário atual.</span>
+                  </div>
+                  <button id="btn-clear-account-data" class="btn btn-danger-ghost btn-sm" type="button">
+                    Limpar meus dados
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE TAREFA (CRIAR / EDITAR) ==================== -->
+  <div id="task-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="task-modal-title">Nova Tarefa</h2>
+        <button id="btn-close-task-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" class="modal-form">
+        <input type="hidden" id="task-id" />
+
+        <div id="task-gmail-origin-box" class="gmail-origin-banner hidden">
+          <div class="gmail-origin-banner-top">
+            <span class="badge badge-gmail">📧 Importado do Gmail</span>
+            <button id="btn-task-view-original-email" class="btn-link-subtle" type="button">Ver e-mail original</button>
+          </div>
+          <p id="task-gmail-origin-meta"></p>
+          <p id="task-gmail-origin-location" class="hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="task-title">Nome da atividade *</label>
+          <input id="task-title" type="text" maxlength="90" required
+            placeholder="Ex.: Entrega do relatório, Prova de História, Consulta..." />
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Descrição</label>
+          <textarea id="task-description" rows="3" maxlength="300"
+            placeholder="Detalhes importantes, etapas ou observações..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-start-date">Data de início</label>
+            <input id="task-start-date" type="date" />
+          </div>
+
+          <div class="form-group">
+            <label for="task-date">Prazo de entrega *</label>
+            <input id="task-date" type="date" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-time">Horário limite *</label>
+            <input id="task-time" type="time" required />
+          </div>
+
+          <div class="form-group">
+            <label for="task-duration">Tempo estimado (min)</label>
+            <input id="task-duration" type="number" min="10" max="480" step="5" value="45" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-category">Categoria *</label>
+            <select id="task-category" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority">Prioridade *</label>
+            <select id="task-priority" required>
+              <option value="alta">Alta</option>
+              <option value="media" selected>Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-type">Tipo de atividade</label>
+          <select id="task-type">
+            <option value="Tarefa">Tarefa</option>
+            <option value="Trabalho">Trabalho</option>
+            <option value="Prova">Prova</option>
+            <option value="Projeto">Projeto</option>
+            <option value="Estudo">Sessão de Estudo</option>
+            <option value="Compromisso">Compromisso Pessoal</option>
+            <option value="Reunião">Reunião</option>
+            <option value="Evento">Evento</option>
+            <option value="Comunicado">Comunicado</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-delete-from-modal" class="btn btn-danger-ghost hidden" type="button">Excluir</button>
+          <div class="modal-footer-right">
+            <button id="btn-cancel-task" class="btn btn-secondary" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar Tarefa</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE BLOCO DE ROTINA ==================== -->
+  <div id="routine-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="routine-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="routine-modal-title">Novo Bloco de Rotina</h2>
+        <button id="btn-close-routine-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="routine-form" class="modal-form">
+        <div class="form-group">
+          <label for="routine-label">Nome do horário *</label>
+          <input id="routine-label" type="text" required maxlength="60"
+            placeholder="Ex.: Foco da manhã, Leitura à noite..." />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="routine-period">Período *</label>
+            <select id="routine-period" required>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noite" selected>Noite</option>
+              <option value="Fim de semana">Fim de semana</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="routine-category">Foco *</label>
+            <select id="routine-category" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="routine-start">Início *</label>
+            <input id="routine-start" type="time" required value="19:00" />
+          </div>
+
+          <div class="form-group">
+            <label for="routine-end">Término *</label>
+            <input id="routine-end" type="time" required value="20:30" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button id="btn-cancel-routine" class="btn btn-secondary" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Adicionar Bloco</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE EVOLUÇÃO DO DINO ==================== -->
+  <div id="evolution-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="evo-modal-title">
+    <div class="modal-card modal-card-sm evolution-modal-card">
+      <div class="modal-header">
+        <h2 id="evo-modal-title">Seu Dino evoluiu!</h2>
+        <button id="btn-close-evo-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="evolution-modal-body">
+        <div id="evo-modal-pet-slot" class="evo-modal-pet-slot"></div>
+        <span id="evo-modal-badge" class="badge badge-primary">Nova Fase</span>
+        <h3 id="evo-modal-heading">Parabéns!</h3>
+        <p id="evo-modal-text"></p>
+        <button id="btn-accept-evo" class="btn btn-primary btn-block" type="button">Continuar evoluindo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE EDIÇÃO DE SUGESTÃO DO GMAIL ==================== -->
+  <div id="gmail-suggestion-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="gmail-sug-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="gmail-sug-modal-title">Revisar Sugestão do Gmail</h2>
+        <button id="btn-close-gmail-sug-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="gmail-sug-form" class="modal-form">
+        <input type="hidden" id="gsug-id" />
+        <div id="gsug-warning-box" class="gmail-alert-banner hidden"></div>
+
+        <div class="form-group">
+          <label for="gsug-title">Nome da atividade *</label>
+          <input id="gsug-title" type="text" maxlength="90" required />
+        </div>
+
+        <div class="form-group">
+          <label for="gsug-desc">Descrição</label>
+          <textarea id="gsug-desc" rows="3" maxlength="300"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gsug-start-date">Data de início</label>
+            <input id="gsug-start-date" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="gsug-date">Prazo / Data *</label>
+            <input id="gsug-date" type="date" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gsug-time">Horário *</label>
+            <input id="gsug-time" type="time" required />
+          </div>
+          <div class="form-group">
+            <label for="gsug-duration">Tempo estimado (min)</label>
+            <input id="gsug-duration" type="number" min="10" max="480" step="5" value="60" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gsug-category">Categoria *</label>
+            <select id="gsug-category" required></select>
+          </div>
+          <div class="form-group">
+            <label for="gsug-priority">Prioridade *</label>
+            <select id="gsug-priority" required>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gsug-type">Tipo</label>
+            <select id="gsug-type">
+              <option value="Tarefa">Tarefa</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Prova">Prova</option>
+              <option value="Projeto">Projeto</option>
+              <option value="Estudo">Sessão de Estudo</option>
+              <option value="Compromisso">Compromisso</option>
+              <option value="Reunião">Reunião</option>
+              <option value="Evento">Evento</option>
+              <option value="Comunicado">Comunicado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="gsug-location">Local ou link</label>
+            <input id="gsug-location" type="text" maxlength="160" placeholder="Ex.: Sala 204 ou https://meet.google.com/..." />
+          </div>
+        </div>
+
+        <div id="gsug-ai-reason" class="gmail-priority-reason"></div>
+
+        <div class="modal-footer">
+          <button id="btn-gsug-ignore" class="btn btn-danger-ghost" type="button">Ignorar</button>
+          <div class="modal-footer-right">
+            <button id="btn-cancel-gmail-sug" class="btn btn-secondary" type="button">Cancelar</button>
+            <button id="btn-gsug-submit" class="btn btn-primary" type="submit">Confirmar no Calendário</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE VISUALIZAÇÃO DO E-MAIL ORIGINAL ==================== -->
+  <div id="gmail-original-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="gmail-orig-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="gmail-orig-modal-title">E-mail Original</h2>
+        <button id="btn-close-gmail-orig-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-form">
+        <div class="gmail-orig-meta-box">
+          <strong id="gmail-orig-subject">Assunto</strong>
+          <span id="gmail-orig-from">Remetente</span>
+          <span id="gmail-orig-date">Data</span>
+        </div>
+        <div id="gmail-orig-body" class="gmail-orig-body"></div>
+        <div class="modal-footer">
+          <a id="gmail-orig-external-link" class="btn btn-secondary btn-sm hidden" href="#" target="_blank"
+            rel="noopener noreferrer">Abrir no Gmail ↗</a>
+          <div class="modal-footer-right">
+            <button id="btn-accept-gmail-orig" class="btn btn-primary btn-sm" type="button">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE CONFIGURAÇÃO GOOGLE CLOUD / IA / BACKEND ==================== -->
+  <div id="gmail-config-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="gmail-cfg-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="gmail-cfg-modal-title">Configurar Google OAuth 2.0 &amp; IA</h2>
+        <button id="btn-close-gmail-cfg-modal" class="icon-btn" type="button" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="gmail-config-form" class="modal-form">
+        <div class="form-group">
+          <label for="gcfg-mode">Modo de autenticação OAuth 2.0</label>
+          <select id="gcfg-mode">
+            <option value="gis">Google Identity Services direto no navegador (Client ID)</option>
+            <option value="backend">Backend Organiza+ (OAuth Code + Refresh Token)</option>
+          </select>
+        </div>
+
+        <div id="gcfg-gis-group" class="form-group">
+          <label for="gcfg-client-id">Google OAuth Client ID (Aplicativo da Web)</label>
+          <input id="gcfg-client-id" type="text" placeholder="1234567890-xxxxx.apps.googleusercontent.com" />
+        </div>
+
+        <div id="gcfg-backend-group" class="form-group hidden">
+          <label for="gcfg-backend-url">URL do servidor Backend</label>
+          <input id="gcfg-backend-url" type="url" placeholder="http://localhost:3001" />
+        </div>
+
+        <div class="form-group">
+          <label for="gcfg-gemini-key">Chave da Gemini API (opcional — melhora a interpretação de textos complexos)</label>
+          <input id="gcfg-gemini-key" type="password" autocomplete="off"
+            placeholder="AIza... (se vazio, usa o motor NLP local inteligente)" />
+        </div>
+
+        <label id="gcfg-backend-ai-row" class="checkbox-inline hidden">
+          <input id="gcfg-use-backend-ai" type="checkbox" />
+          <span>Usar Gemini API configurada no Backend (recomendado em produção)</span>
+        </label>
+
+        <div class="auth-proto-note">
+          <strong>Requisitos para ativação real no Google Cloud:</strong>
+          <ol class="gmail-setup-steps">
+            <li>Crie um projeto no Google Cloud Console e ative a <strong>Gmail API</strong>.</li>
+            <li>Em <em>Tela de permissão OAuth</em>, adicione o escopo <code>https://www.googleapis.com/auth/gmail.readonly</code> e seu e-mail como usuário de teste.</li>
+            <li>Em <em>Credenciais &gt; ID do cliente OAuth (Web)</em>, adicione a origem atual (ex.: <code>http://localhost:8080</code>) em <strong>Origens JavaScript autorizadas</strong>.</li>
+            <li>Sirva o Organiza+ via HTTP/HTTPS (ex.: <code>http://localhost:8080</code>), nunca via <code>file://</code>.</li>
+          </ol>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button id="btn-cancel-gmail-cfg" class="btn btn-secondary" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar Configuração</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="gmail-ai.js"></script>
+  <script src="gmail-service.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
